@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: mih-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: node .output/server/index.mjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_PUBLISHABLE_KEY, sync: false }
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }
+      - { key: VITE_SUPABASE_URL, sync: false }
+      - { key: VITE_SUPABASE_PUBLISHABLE_KEY, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: ADMIN_EMAILS, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: GOOGLE_PLAY_PACKAGE_NAME, sync: false }
+      - { key: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON, sync: false }
+      - { key: PLAY_RTDN_SECRET, sync: false }
+      - { key: VITE_ANDROID_PACKAGE, sync: false }
+      - { key: VITE_GOOGLE_WEB_CLIENT_ID, sync: false }
